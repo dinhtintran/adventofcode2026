@@ -72,6 +72,30 @@ void find_top3(Entry *table)
     printf("result: %d\n", top1.id * top2.id * top3.id);
 }
 
+void find_top_from_bottom(Entry *table)
+{
+    Entry top1, top2, top3 = {0, CAPACITY};
+
+    for(int i = 0;i < CAPACITY;++i)
+    {
+        if (table[i].count == 0) {
+            continue;
+        }
+        if (table[i].count < top3.count) {
+            top1 = top2;
+            top2 = top3;
+            top3 = table[i];
+        } else if (table[i].count < top2.count) {
+            top1 = top2;
+            top2 = table[i];
+        } else if (table[i].count < top1.count) {
+            top1 = table[i];
+        }
+    }
+
+    printf("result part 2: %d\n", top1.id * top2.id * top3.id);
+}
+
 int main()
 {
     FILE *file = fopen("input.txt", "r");
@@ -89,7 +113,9 @@ int main()
 
     // ht_print(table);
 
-    find_top3(table);
+    // find_top3(table);
+
+    find_top_from_bottom(table);
 
     fclose(file);
     
